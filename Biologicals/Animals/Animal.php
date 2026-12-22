@@ -2,6 +2,8 @@
 
 namespace Animals;
 
+use Entity;
+
 class Animal extends Entity{
     public private(set) float $weight{
         set(float $value_weight){
