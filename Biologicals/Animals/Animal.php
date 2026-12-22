@@ -1,0 +1,35 @@
+<?php 
+
+namespace Animals;
+
+class Animal extends Entity{
+    public private(set) float $weight{
+        set(float $value_weight){
+            if($value_weight<0.0){
+                throw new \InvalidArgumentException('Значение должно быть');
+            }
+           $this->weight = $value_weight  ;
+        }
+    }
+    public private(set) float $age {
+        set(float $value_age){
+            if($value_age<0.0){
+                throw new \InvalidArgumentException('Значение должно быть');
+            }
+            $this->age = $value_age; 
+        }
+    }
+        public private(set) float $rise{
+        set(float $value_rise){
+            if($value_rise<=0.5){
+                throw new \InvalidArgumentException('Значение должно быть');
+            }
+            $this->rise = $value_rise;
+        }
+    }
+    public function __counstruct(float $weight, float $age, float $rise){
+        $this->$weight = $weight;
+        $this->$age = $age;
+        $this->$rise = $rise;
+    }
+ }
