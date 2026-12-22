@@ -4,9 +4,29 @@ use Animals\Animal;
 
 class Sheep extends Animal
 {
-    public function __construct(string $name = 'Sheep',float $weight = 50 , int $age = 10)
+
+    public float $woolLength = 0.0 {
+        set(float $value) {
+            if ($value < 0) {
+                throw new InvalidArgumentException("Длина шерсти не может быть отрицательной.");
+            }
+            $this->woolLength = $value;
+        }
+    }
+
+    public float $milkVolume = 0.0 {
+    set(float $value) {
+        if ($value < 0) {
+            throw new InvalidArgumentException("Объём молока не может быть отрицательным.");
+        }
+        $this->milkVolume = $value;
+    }
+}
+
+    public function __construct(string $name = 'Sheep',float $weight = 50 , int $age = 10, float $woolLength = 2.0)
     {
         parent::__construct($name,$weight,$age);
+        $this->woolLength = $woolLength;
     }
     public function move():string {return "{$this->name} walks slowly.";}
     public function sound():string {return "{$this->name} bleats.";}
