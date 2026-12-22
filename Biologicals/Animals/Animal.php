@@ -34,4 +34,15 @@ class Animal extends Entity{
         $this->$age = $age;
         $this->$rise = $rise;
     }
+    public function describe(): string 
+    {
+        return sprintf(
+            '%s "%s":%. 1f kg, %d y.o',
+            static::class,
+            $this->weight,
+            $this->rise,
+            $this->age,
+            
+        );
+    }
  }
