@@ -9,7 +9,7 @@ abstract class Entity{
             }
             $this->id = $trimmed;
         }
-    }//
+    }
 
        public string $name{
         set(string $value_name){

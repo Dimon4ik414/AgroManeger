@@ -6,24 +6,24 @@ class Sheep extends Animal
 {
 
     public float $woolLength = 0.0 {
-        set(float $value) {
+        set(float $value_wool) {
              // Хук set: срабатывает автоматически при попытке записать новое значение в $woolLength
-            if ($value < 0) {
+            if ($value_wool < 0) {
                 throw new InvalidArgumentException("Длина шерсти не может быть отрицательной.");
             }
             // Если всё отлично, сохраняем новое значение в свойство 
-            $this->woolLength = $value;
+            $this->woolLength = $value_wool;
         }
     }
 
     public float $milkVolume = 0.0 {
-        set(float $value) {
-            // Хук set: срабатывает автоматически при попытке записать новое значение в $$milkVolume
-            if ($value < 0) {
+        set(float $value_milk) {
+            // Хук set: срабатывает автоматически при попытке записать новое значение в $milkVolume
+            if ($value_milk < 0) {
                 throw new InvalidArgumentException("Объём молока не может быть отрицательным.");
             }
             // Если всё отлично, сохраняем новое значение в свойство 
-            $this->milkVolume = $value;
+            $this->milkVolume = $value_milk;
         }
     }
 
