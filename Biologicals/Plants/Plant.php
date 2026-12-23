@@ -8,7 +8,7 @@ class Plant extends Entity{
     public private(set) float $water{
         set(float $value_water){
             if($value_water<0.0){
-                throw new \InvalidArgumentException('Значение должно быть');
+                throw new \InvalidArgumentException('');
             }
            $this->water = $value_water  ;
         }
