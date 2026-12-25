@@ -12,7 +12,7 @@ if(file_exists($entity)){
     echo "\nОшибка подключения|{$entity}|\n";
 }
 
- class Physical extends Entity
+abstract class Physical extends Entity
 {
     public protected(set) float $wear = 0.0{
         set(float $value){
@@ -29,9 +29,9 @@ if(file_exists($entity)){
         return "\nИзнос устройства составляет {$this->wear}\n";
     }
 
-    public function __construct(string $id, string $name)
+    public function __construct(string $id, string $name,float $wear = 0.0)
     {
         parent::__construct($id, $name);
-        // $this->wear = $wear;
+        $this->wear = $wear;
     }
  }

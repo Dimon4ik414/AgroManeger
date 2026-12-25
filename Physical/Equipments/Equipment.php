@@ -1,6 +1,6 @@
 <?php
 
-namespace Transport;
+namespace Equipment;
 use Entity;
 
 abstract class Transport extends Entity{
@@ -9,7 +9,7 @@ abstract class Transport extends Entity{
             if($value_fuel<0.0){
                 throw new \InvalidArgumentException('Объём толиво не может быть отрицательным.');
             }
-           $this->fuel = max(0.0,min(100.0));
+           $this->fuel = max(0.0,min(100.0,$value_fuel));
         }
     }
 
@@ -17,7 +17,14 @@ abstract class Transport extends Entity{
     public function getPercentage(): float {
         return $this->fuel; 
     }
-    // public function refuel(float $amount): static {
-    //     $this -> fuel;
-    // }
+
+    public function refuel(float $amount): static
+    {
+
+        if ($amount < 0.0) {
+            throw new \InvalidArgumentException('Количество топлива для заправки не может быть отрицательным.');
+        }
+        $this -> fuel = $this -> fuel + $amount;
+        return  $this;
+    }
 }
